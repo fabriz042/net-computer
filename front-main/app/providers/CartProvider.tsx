@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useEffect, useMemo, useState } from "react";
 import { getApiErrorMessage, getApiErrorStatus } from "@/app/modules/api-error.service";
-import { getCurrentUserId } from "@/app/modules/users/session/services/session.service";
+import { getSession } from "@/app/modules/users/session/services/session.service";
 import {
   addCartItem,
   clearCart as clearRemoteCart,
@@ -38,8 +38,11 @@ export const CartContext = createContext<CartContextType | null>(null);
 const emptyCart: Cart = buildCart([]);
 
 const resolveCart = async (): Promise<{ userId: string | null; cart: Cart }> => {
-  const currentUserId = getCurrentUserId();
-  if (!currentUserId) {
+  let currentUserId: string;
+  try {
+    currentUserId = (await getSession()).id;
+  } catch (error) {
+    if (!(error instanceof Error && error.message === "No active session")) console.error("Failed to retrieve session", error);
     return { userId: null, cart: buildCart(readGuestItems()) };
   }
 
@@ -54,6 +57,7 @@ const resolveCart = async (): Promise<{ userId: string | null; cart: Cart }> => 
     writeGuestItems([]);
     return { userId: currentUserId, cart: mergedCart };
   } catch (error) {
+    console.error("Failed to load cart", error);
     const status = getApiErrorStatus(error);
     if (status === 401 || status === 403 || status === 404) {
       return { userId: null, cart: buildCart(readGuestItems()) };

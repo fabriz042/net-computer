@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  FiArchive,
   FiBox,
   FiShoppingBag,
   FiTag,
@@ -17,8 +16,7 @@ const adminNavigation = [
   { label: "Productos", href: "/admin/productos", icon: FiBox },
   { label: "Categorías", href: "/admin/categorias", icon: FiTag },
   { label: "Marcas", href: "/admin/marcas", icon: FiAward },
-  { label: "Inventario", href: "/admin/inventario", icon: FiArchive },
-  { label: "Ventas", href: "/admin/ventas", icon: FiShoppingBag, count: "18" },
+  { label: "Ventas", href: "/admin/ventas", icon: FiShoppingBag },
   { label: "Usuarios", href: "/admin/usuarios", icon: FiUsers },
 ];
 
@@ -64,15 +62,6 @@ export default function AdminSidebar() {
             >
               <Icon aria-hidden="true" className="h-[13px] w-[13px] shrink-0" />
               <span>{item.label}</span>
-              {item.count ? (
-                <span className="
-                  ml-auto px-1.5 py-0.5
-                  text-xs font-semibold leading-none
-                  rounded-full bg-white/10
-                ">
-                  {item.count}
-                </span>
-              ) : null}
             </Link>
           );
         })}

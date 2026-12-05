@@ -1,7 +1,7 @@
 type InputFieldProps = {
   id: string;
   label: string;
-  type?: "text" | "number" | "url";
+  type?: "text" | "number" | "url" | "email" | "password";
   placeholder?: string;
   required?: boolean;
   min?: number;
@@ -59,3 +59,4 @@ export default function InputField({
     </div>
   );
 }
+

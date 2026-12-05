@@ -30,7 +30,6 @@ const getCategoryColumns = (
   {
     id: "name",
     label: "Nombre",
-    width: "wide",
     render: (category) => (
       <span className="line-clamp-2 font-medium leading-snug">
         {category.name}
@@ -42,7 +41,7 @@ const getCategoryColumns = (
     label: "Slug",
     width: "medium",
     render: (category) => (
-      <span className="text-[#647895]">{category.slug}</span>
+      <span className="break-words text-[#647895]">{category.slug}</span>
     ),
   },
   {
@@ -75,7 +74,7 @@ const getCategoryColumns = (
   {
     id: "actions",
     label: "Acciones",
-    width: "compact",
+    width: "narrow",
     align: "center",
     render: (category) => (
       <div className="flex items-center justify-center gap-2">

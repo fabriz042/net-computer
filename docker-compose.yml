@@ -4,6 +4,9 @@ services:
       context: ./back-main
     restart: unless-stopped
     environment:
+      JWT_SECRET: ${JWT_SECRET}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN}
       DATABASE_HOST: netcomp-db-main
       DATABASE_PORT: 5432
       DATABASE_NAME: ${DATABASE_NAME}
@@ -24,7 +27,7 @@ services:
     build:
       context: ./front-main
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4001/api}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
     restart: unless-stopped
     ports:
       - "3000:3000"

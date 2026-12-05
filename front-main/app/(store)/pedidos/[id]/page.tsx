@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { FiCheckCircle, FiXCircle } from "react-icons/fi";
+import { FiXCircle } from "react-icons/fi";
 import Breadcrumbs from "@/app/components/shared/breadcrumbs";
 import Container from "@/app/components/shared/container";
 import OrderStatusBadge from "@/app/components/shared/order-status-badge";
@@ -37,8 +36,6 @@ function StorePageShell({ title, children }: { title: string; children: ReactNod
 
 function OrderDetailContent() {
   const { id } = useParams<{ id: string }>();
-  const searchParams = useSearchParams();
-  const isNewOrder = searchParams.get("nuevo") === "1";
   const [result, setResult] = useState<{
     id: string;
     order: Order | null;
@@ -109,22 +106,6 @@ function OrderDetailContent() {
     <StorePageShell title={`Pedido #${order.code}`}>
       {cancelError && <Snackbar key={cancelError} type="error" text={cancelError} />}
 
-      {isNewOrder && order.status !== "CANCELLED" && (
-        <section className="
-          mb-6 flex items-start gap-3 p-4
-          text-[#166534]
-          rounded-lg border border-green-200 bg-green-50
-        " role="status">
-          <FiCheckCircle aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0" />
-          <div>
-            <h2 className="m-0 text-lg font-bold">¡Gracias por tu compra!</h2>
-            <p className="mb-0 mt-1 text-base">
-              Registramos tu pedido #{order.code}. Te contactaremos para coordinar el pago y el envío.
-            </p>
-          </div>
-        </section>
-      )}
-
       {order.status === "CANCELLED" && (
         <section className="
           mb-6 flex items-center gap-3 p-4
@@ -191,9 +172,6 @@ function OrderDetailContent() {
             </Button>
           )}
           <Button href="/" size="large">Seguir comprando</Button>
-          <Link className="text-center text-sm font-medium text-blue-700 no-underline hover:text-blue-900" href="/pedidos">
-            Ver todos mis pedidos
-          </Link>
         </aside>
       </div>
     </StorePageShell>

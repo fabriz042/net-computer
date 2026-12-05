@@ -207,7 +207,7 @@ export default function CartPage() {
     setIsSubmitting(true);
     try {
       const order = await createOrder({ shippingAddress: trimmedAddress });
-      router.push(`/pedidos/${order.id}?nuevo=1`);
+      router.push(`/pedidos/${order.id}`);
       void refresh();
     } catch (error) {
       setCheckoutError(getApiErrorMessage(error, "No se pudo confirmar tu pedido. Inténtalo de nuevo."));

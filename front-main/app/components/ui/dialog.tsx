@@ -9,6 +9,8 @@ interface DialogProps {
   title: string;
   onClose: () => void;
   children?: ReactNode;
+  closeOnEscape?: boolean;
+  centeredTitle?: boolean;
 }
 
 export default function Dialog({
@@ -16,11 +18,13 @@ export default function Dialog({
   title,
   onClose,
   children,
+  closeOnEscape = true,
+  centeredTitle = false,
 }: DialogProps) {
   const titleId = useId();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !closeOnEscape) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -28,7 +32,7 @@ export default function Dialog({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, closeOnEscape]);
 
   if (!open) return null;
 
@@ -52,8 +56,9 @@ export default function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <header className="flex items-center justify-between gap-4">
-          <h2 id={titleId} className="m-0 text-lg font-semibold">
+        <header className="relative flex items-center justify-between gap-4">
+          {centeredTitle && <span aria-hidden="true" className="h-9 w-9 shrink-0" />}
+          <h2 id={titleId} className={`m-0 text-lg font-semibold ${centeredTitle ? "flex-1 text-center" : ""}`}>
             {title}
           </h2>
           <Button

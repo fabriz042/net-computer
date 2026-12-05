@@ -72,7 +72,7 @@ export default function DataTable<T>({
       border border-[#e0e6ef] bg-white
       ${layout === "fill" ? "min-h-[calc(100vh-330px)] flex-1" : ""}
     `}>
-      <div className="overflow-x-auto">
+      <div className={`overflow-x-auto ${layout === "fill" ? "flex-1" : ""}`}>
         <table className="
           w-full min-w-[850px] text-left
           table-fixed border-collapse

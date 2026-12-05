@@ -1,14 +1,16 @@
 import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
 import path from "node:path";
-import { loadEnvConfig } from "@next/env";
+import { loadEnvFile } from "node:process";
 
-loadEnvConfig(path.resolve(process.cwd(), ".."));
+const rootEnvFile = path.resolve(process.cwd(), "../.env");
+if (existsSync(rootEnvFile)) loadEnvFile(rootEnvFile);
 
 const nextConfig: NextConfig = {
   /* config options here */
   agentRules: false,
   env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api",
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
   experimental: {
     agentFeedback: false,

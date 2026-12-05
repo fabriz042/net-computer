@@ -1,4 +1,38 @@
 services:
+  netcomp-backend:
+    build:
+      context: ./back-main
+    restart: unless-stopped
+    environment:
+      DATABASE_HOST: netcomp-db-main
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      AWS_REGION: ${AWS_REGION}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    ports:
+      - "4001:4001"
+    depends_on:
+      netcomp-db-main:
+        condition: service_healthy
+    networks:
+      - internal
+
+  netcomp-frontend:
+    build:
+      context: ./front-main
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4001/api}
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - netcomp-backend
+    networks:
+      - internal
+
   netcomp-db-main:
     image: pgvector/pgvector:pg16
     labels:

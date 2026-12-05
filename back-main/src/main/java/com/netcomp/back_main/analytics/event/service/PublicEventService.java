@@ -4,6 +4,8 @@ import com.netcomp.back_main.analytics.event.api.request.PublicEventCreateReques
 import com.netcomp.back_main.analytics.event.domain.Event;
 import com.netcomp.back_main.analytics.event.repository.EventRepository;
 import org.springframework.stereotype.Service;
+import com.netcomp.back_main.users.user.repository.UserRepository;
+import java.util.UUID;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -14,20 +16,22 @@ public class PublicEventService {
 
     // Dependencies
     private final EventRepository eventRepository;
+    private final UserRepository users;
 
     // Constructor
-    public PublicEventService(EventRepository eventRepository) {
+    public PublicEventService(EventRepository eventRepository, UserRepository users) {
         this.eventRepository = eventRepository;
+        this.users = users;
     }
 
     // Public operations
     @Transactional
-    public void createEvent(PublicEventCreateRequest request) {
+    public void createEvent(PublicEventCreateRequest request, UUID visitorId, UUID userId) {
         Event event = new Event(
                 request.sessionId(),
-                request.visitorId(),
+                userId == null ? visitorId : userId,
                 request.eventType(),
-                null,
+                userId == null ? null : users.getReferenceById(userId),
                 request.metadata()
         );
 

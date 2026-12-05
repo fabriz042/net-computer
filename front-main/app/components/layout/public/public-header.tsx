@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { FiUser } from "react-icons/fi";
-import Button from "@/app/components/ui/button";
+import AuthActions from "@/app/components/layout/public/auth-actions";
 import CartButton from "@/app/components/store/cart-button";
 import PublicSearchForm from "@/app/components/store/public-search-form";
 
@@ -86,10 +85,7 @@ export default function PublicHeader() {
 
       <div className="col-start-2 row-start-1 flex flex-none items-center gap-3">
         <CartButton />
-        <Button href="/login" size="wide">
-          <FiUser aria-hidden="true" className="h-4 w-4" />
-          Ingresar
-        </Button>
+        <AuthActions />
       </div>
     </header>
   );

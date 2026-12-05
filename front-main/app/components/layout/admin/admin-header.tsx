@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowLeft } from "react-icons/fi";
+import AuthActions from "@/app/components/layout/public/auth-actions";
 
 export default function AdminHeader() {
   return (
@@ -27,36 +27,7 @@ export default function AdminHeader() {
         </span>
       </Link>
 
-      <div className="flex min-w-0 items-center gap-3 sm:gap-8">
-        <Link
-          className="
-            inline-flex shrink-0 items-center gap-1
-            text-sm font-medium text-blue-700 no-underline
-            hover:text-blue-900
-          "
-          href="/"
-        >
-          <FiArrowLeft aria-hidden="true" className="h-3 w-3" />
-          <span className="hidden sm:inline">Ver tienda online</span>
-          <span className="sm:hidden">Tienda</span>
-        </Link>
-        <div className="flex items-center gap-2">
-          <span className="
-            grid h-7 w-7 shrink-0 place-items-center
-            text-xs font-semibold text-white
-            rounded-full bg-[#111827]
-          ">
-            AD
-          </span>
-          <span className="
-            hidden min-w-0 flex-col sm:flex
-            leading-tight
-          ">
-            <span className="text-xs text-[#647895]">Administrador</span>
-            <span className="text-xs text-[#647895]">admin@netcomputer.pe</span>
-          </span>
-        </div>
-      </div>
+      <AuthActions inAdmin />
     </header>
   );
 }

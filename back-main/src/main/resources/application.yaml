@@ -1,5 +1,10 @@
 server:
   port: 4001
+  compression:
+    enabled: true
+  shutdown: graceful
+  error:
+    include-stacktrace: never
   servlet:
     context-path: /api
 

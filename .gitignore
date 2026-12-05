@@ -44,6 +44,7 @@ next-env.d.ts
 #Back-main
 #########################################################################
 back-main/logs/
+back-main/target/
 HELP.md
 .gradle
 build/
@@ -93,6 +94,13 @@ out/
 **/__pycache__/
 *.py[cod]
 *.venv
+
+# Terraform local state and working files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
 
 ## labs experimentals
 /labs/temp

@@ -5,5 +5,5 @@ output "instance_id" {
 
 output "public_ip" {
   description = "Public IP address of the instance."
-  value       = aws_instance.app.public_ip
+  value       = aws_eip.app.public_ip
 }

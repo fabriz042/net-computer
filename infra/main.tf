@@ -107,7 +107,7 @@ resource "aws_iam_instance_profile" "app" {
 
 resource "aws_instance" "app" {
   ami                    = data.aws_ssm_parameter.amazon_linux_ami.value
-  instance_type          = "t4g.small"
+  instance_type          = "t4g.large"
   subnet_id              = aws_subnet.public.id
   vpc_security_group_ids = [aws_security_group.app.id]
   iam_instance_profile   = aws_iam_instance_profile.app.name
@@ -125,4 +125,13 @@ resource "aws_instance" "app" {
   tags = {
     Name = "net-computer"
   }
+}
+
+resource "aws_eip" "app" {
+  domain   = "vpc"
+  instance = aws_instance.app.id
+
+  tags = { Name = "net-computer" }
+
+  depends_on = [aws_internet_gateway.app]
 }

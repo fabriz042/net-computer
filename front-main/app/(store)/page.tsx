@@ -5,9 +5,7 @@ import Container from "@/app/components/shared/container";
 import PublicHeader from "@/app/components/layout/public/public-header";
 import PublicFooter from "@/app/components/layout/public/public-footer";
 import Button from "@/app/components/ui/button";
-import ProductCard, {
-  type FeaturedProduct,
-} from "@/app/components/store/product-card";
+import RecentProducts from "@/app/components/store/recent-products";
 import HeroPcModel from "@/app/components/store/hero-pc-model";
 
 const storeBenefits = [
@@ -72,79 +70,6 @@ const categories = [
     slug: "audifonos",
     image: "/images/homepage/headphones-white-v2.png",
   },
-];
-
-const featuredProducts: FeaturedProduct[] = [
-  {
-    brand: "ASUS ROG",
-    category: "Laptop gamer",
-    name: "Asus ROG Strix Scar 16",
-    price: "6,999.00",
-    slug: "asus-rog-strix-scar-16",
-    categorySlug: "laptops",
-    imagePosition: "bg-position-[0%_0%]",
-  },
-  {
-    brand: "NVIDIA",
-    category: "Tarjeta gráfica",
-    name: "NVIDIA GeForce RTX 4090 24GB",
-    price: "6,199.00",
-    slug: "nvidia-geforce-rtx-4090-24gb",
-    categorySlug: "tarjetas-de-video",
-    imagePosition: "bg-position-[50%_0%]",
-  },
-  {
-    brand: "SAMSUNG",
-    category: "Monitor",
-    name: 'Monitor Samsung Odyssey 34" Curvo',
-    price: "1,499.00",
-    slug: "samsung-odyssey-34-curvo",
-    categorySlug: "monitores",
-    imagePosition: "bg-position-[0%_50%]",
-  },
-  {
-    brand: "INTEL",
-    category: "Procesador",
-    name: "Intel Core i9-14900K 24 Núcleos",
-    price: "2,099.00",
-    slug: "intel-core-i9-14900k",
-    categorySlug: "procesadores",
-    imagePosition: "bg-position-[50%_50%]",
-  },
-  {
-    brand: "CORSAIR",
-    category: "Memoria RAM",
-    name: "Corsair Dominator Titanium 32GB",
-    price: "649.00",
-    slug: "corsair-dominator-titanium-32gb",
-    categorySlug: "memorias-ram",
-    imagePosition: "bg-position-[100%_50%]",
-  },
-  {
-    brand: "SAMSUNG",
-    category: "Almacenamiento",
-    name: "Samsung 990 PRO NVMe 2TB",
-    price: "699.00",
-    slug: "samsung-990-pro-nvme-2tb",
-    categorySlug: "almacenamiento",
-    imagePosition: "bg-position-[0%_100%]",
-  },
-  {
-    brand: "NET PRO",
-    category: "Periférico",
-    name: "Teclado Mecánico Minimal Pro",
-    price: "349.00",
-    slug: "teclado-mecanico-minimal-pro",
-    categorySlug: "teclados",
-    imagePosition: "bg-position-[50%_100%]",
-  },
-];
-
-const productFilters = [
-  { label: "Todos", href: "/#productos-destacados", active: true },
-  { label: "Laptops", href: "/productos/laptops" },
-  { label: "Gráficas", href: "/productos/tarjetas-de-video" },
-  { label: "Monitores", href: "/productos/monitores" },
 ];
 
 export default function Home() {
@@ -304,56 +229,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          id="productos-destacados"
-          className="px-4 pb-8 pt-8 sm:px-6 min-[761px]:px-[clamp(24px,4.1vw,50px)]"
-          aria-labelledby="featured-products-title"
-        >
-          <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-            <div>
-              <h2
-                id="featured-products-title"
-                className="m-0 text-xl font-bold leading-tight tracking-[-0.025em] text-[#111827]"
-              >
-                Productos recomendados
-              </h2>
-              <p className="mb-0 mt-1 text-[10px] text-[#71839d]">
-                Laptops, componentes y equipos armados.
-              </p>
-            </div>
-
-            <nav
-              className="flex max-w-full gap-1.5 overflow-x-auto pb-1"
-              aria-label="Filtrar productos destacados"
-            >
-              {productFilters.map((filter) => {
-                return (
-                  <Button
-                    href={filter.href}
-                    size="chip"
-                    variant={filter.active ? "black" : "outline"}
-                    key={filter.label}
-                    aria-current={filter.active ? "page" : undefined}
-                  >
-                    {filter.label}
-                  </Button>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-2 md:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-
-          <div className="mt-5 flex justify-center">
-            <Button href="/catalogo" size="medium" variant="outline">
-              Ver más productos
-            </Button>
-          </div>
-        </section>
+        <RecentProducts />
       </main>
       <PublicFooter />
     </Container>

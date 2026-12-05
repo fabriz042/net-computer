@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
 import path from "node:path";
-import { loadEnvConfig } from "@next/env";
+import { loadEnvFile } from "node:process";
 
-loadEnvConfig(path.resolve(process.cwd(), ".."));
+const rootEnvFile = path.resolve(process.cwd(), "../.env");
+if (existsSync(rootEnvFile)) loadEnvFile(rootEnvFile);
 
 const nextConfig: NextConfig = {
   /* config options here */

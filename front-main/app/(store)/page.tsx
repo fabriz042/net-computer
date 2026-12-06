@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
 import Container from "@/app/components/shared/container";
 import PublicHeader from "@/app/components/layout/public/public-header";
 import PublicFooter from "@/app/components/layout/public/public-footer";
@@ -126,7 +125,7 @@ export default function Home() {
                 especializada con garantía oficial.
               </p>
               <div className="mt-[22px] min-[761px]:mt-[33px]">
-                <Button href="/catalogo" size="large">
+                <Button href="/#productos-destacados" size="large">
                   Ver catálogo
                 </Button>
               </div>
@@ -176,16 +175,6 @@ export default function Home() {
             >
               Categorías
             </h2>
-            <Link
-              href="/catalogo"
-              className="
-                inline-flex items-center gap-1 whitespace-nowrap
-                text-[10px] font-semibold text-[#526582] no-underline
-                hover:text-[#111827]
-              "
-            >
-              Ver todas <FiArrowRight aria-hidden="true" className="h-[13px] w-[13px]" />
-            </Link>
           </div>
 
           <div className="

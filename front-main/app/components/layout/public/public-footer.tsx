@@ -1,17 +1,12 @@
 import Link from "next/link";
 
 const productLinks = [
-  { label: "Laptops Gamer", href: "/catalogo?categoria=laptops-gamer" },
-  { label: "Tarjetas de Video", href: "/catalogo?categoria=tarjetas-graficas" },
-  { label: "Monitores", href: "/catalogo?categoria=monitores" },
+  { label: "Laptops Gamer", href: "/productos/laptops" },
+  { label: "Tarjetas de Video", href: "/productos/tarjetas-de-video" },
+  { label: "Monitores", href: "/productos/monitores" },
 ];
 
-const serviceLinks = [
-  { label: "Garantías", href: "/garantias" },
-  { label: "Envíos", href: "/envios" },
-  { label: "Seguimiento", href: "/seguimiento" },
-  { label: "Soporte Técnico", href: "/soporte" },
-];
+const services = ["Garantías", "Envíos", "Seguimiento", "Soporte Técnico"];
 
 const footerLinkClassName = `
   text-xs leading-[1.5] text-[#71839d] no-underline
@@ -52,11 +47,9 @@ export default function PublicFooter() {
               Servicio
             </h2>
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
-              {serviceLinks.map((link) => (
-                <li key={link.label}>
-                  <Link className={footerLinkClassName} href={link.href}>
-                    {link.label}
-                  </Link>
+              {services.map((service) => (
+                <li key={service} className="text-xs leading-[1.5] text-[#71839d]">
+                  {service}
                 </li>
               ))}
             </ul>
@@ -93,13 +86,9 @@ export default function PublicFooter() {
             © 2026 Net Computer. Todos los derechos reservados.
           </p>
           <nav className="flex gap-3" aria-label="Información legal">
-            <Link className={footerLinkClassName} href="/terminos">
-              Términos
-            </Link>
+            <span>Términos</span>
             <span aria-hidden="true">•</span>
-            <Link className={footerLinkClassName} href="/privacidad">
-              Privacidad
-            </Link>
+            <span>Privacidad</span>
           </nav>
         </div>
       </div>
